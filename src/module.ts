@@ -1,40 +1,31 @@
 import { PanelPlugin } from '@grafana/data';
-import { SimpleOptions } from './types';
-import { SimplePanel } from './components/SimplePanel';
+import { NotificationOptions } from './types';
+import { NotificationPanel } from './components/NotificationPanel';
 
-export const plugin = new PanelPlugin<SimpleOptions>(SimplePanel).setPanelOptions((builder) => {
+export const plugin = new PanelPlugin<NotificationOptions>(NotificationPanel).setPanelOptions((builder) => {
   return builder
-    .addTextInput({
-      path: 'text',
-      name: 'Simple text option',
-      description: 'Description of panel option',
-      defaultValue: 'Default value of text input option',
-    })
     .addBooleanSwitch({
-      path: 'showSeriesCount',
-      name: 'Show series counter',
+      path: 'enableDebug',
+      name: 'Enable Console Logging',
+      description: 'Enable detailed console logs for SSE connection status, reconnection attempts, and incoming messages (useful for troubleshooting)',
       defaultValue: false,
     })
-    .addRadio({
-      path: 'seriesCountSize',
-      defaultValue: 'sm',
-      name: 'Series counter size',
-      settings: {
-        options: [
-          {
-            value: 'sm',
-            label: 'Small',
-          },
-          {
-            value: 'md',
-            label: 'Medium',
-          },
-          {
-            value: 'lg',
-            label: 'Large',
-          },
-        ],
-      },
-      showIf: (config) => config.showSeriesCount,
+    .addTextInput({
+      path: 'sseUrl',
+      name: 'SSE URL',
+      description: 'Server-Sent Events endpoint URL (e.g., http://localhost:12013/api/amora/notifications)',
+      defaultValue: 'http://localhost:12013/api/amora/notifications',
+    })
+    .addTextInput({
+      path: 'audioFiring',
+      name: 'Audio Firing URL',
+      description: 'Audio URL to play when alert fires (optional)',
+      defaultValue: undefined,
+    })
+    .addTextInput({
+      path: 'audioResolved',
+      name: 'Audio Resolved URL',
+      description: 'Audio URL to play when alert resolves (optional)',
+      defaultValue: undefined,
     });
 });
